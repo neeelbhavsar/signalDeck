@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  border-color: hsl(260 20% 16%);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: #08050f;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 10% 0%, rgba(139, 92, 246, 0.12), transparent),
+    radial-gradient(ellipse 60% 50% at 90% 5%, rgba(245, 158, 11, 0.07), transparent),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(139, 92, 246, 0.06), transparent);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at center, black, transparent 72%);
+  opacity: 0.5;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(245, 158, 11, 0.03) 0%, transparent 50%);
+  animation: aurora 20s ease-in-out infinite;
+  background-size: 200% 200%;
+}
+
+@layer base {
+  h1, h2, h3, h4 {
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background: rgba(168, 85, 247, 0.3);
+    color: white;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply border border-white/[0.07] backdrop-blur-xl;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.04), rgba(15, 10, 30, 0.6), rgba(245, 158, 11, 0.02));
+    box-shadow:
+      0 0 0 1px rgba(139, 92, 246, 0.06),
+      0 20px 60px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .glass-panel-hover {
+    @apply glass-panel transition-all duration-300;
+  }
+  .glass-panel-hover:hover {
+    border-color: rgba(168, 85, 247, 0.2);
+    box-shadow:
+      0 0 0 1px rgba(139, 92, 246, 0.12),
+      0 20px 60px rgba(0, 0, 0, 0.4),
+      0 0 40px rgba(139, 92, 246, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .section-title {
+    @apply text-[10px] font-semibold uppercase tracking-[0.3em] text-violet-300/50;
+  }
+
+  .terminal-grid {
+    background-image:
+      linear-gradient(rgba(139, 92, 246, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.3), transparent 40%, transparent 60%, rgba(245, 158, 11, 0.2));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .shimmer-text {
+    background: linear-gradient(
+      110deg,
+      rgba(168, 85, 247, 0.8) 0%,
+      rgba(255, 255, 255, 0.9) 40%,
+      rgba(245, 158, 11, 0.8) 60%,
+      rgba(168, 85, 247, 0.8) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 4s linear infinite;
+  }
+
+  .status-dot {
+    @apply relative h-2 w-2 rounded-full;
+  }
+  .status-dot::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 9999px;
+    background: inherit;
+    opacity: 0.3;
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  .metric-card {
+    @apply glass-panel relative overflow-hidden rounded-[24px] p-5 transition-all duration-300;
+  }
+  .metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 1px rgba(139, 92, 246, 0.12),
+      0 24px 60px rgba(0, 0, 0, 0.5),
+      0 0 40px rgba(139, 92, 246, 0.06);
+  }
+  .metric-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.3), transparent);
+  }
+}
+
+@keyframes aurora {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.25);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.4);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}

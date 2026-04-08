@@ -1,0 +1,52 @@
+{
+  "name": "signaldeck",
+  "version": "1.0.0",
+  "description": "Drop-in webhook monitor and live dashboard for any Express.js app. Auto-captures Stripe, Shopify, GitHub, Booqable, and 50+ providers with zero route changes.",
+  "main": "index.js",
+  "keywords": [
+    "webhook",
+    "webhook-monitor",
+    "webhook-debugger",
+    "webhook-dashboard",
+    "webhook-inspector",
+    "express-middleware",
+    "stripe-webhooks",
+    "shopify-webhooks",
+    "github-webhooks",
+    "booqable",
+    "boldsign",
+    "sendgrid",
+    "socket.io",
+    "realtime",
+    "developer-tools"
+  ],
+  "license": "MIT",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "homepage": "",
+  "bugs": {
+    "url": ""
+  },
+  "files": [
+    "index.js",
+    "src/",
+    "dashboard/",
+    "README.md"
+  ],
+  "dependencies": {
+    "axios": "^1.9.0",
+    "busboy": "^1.6.0",
+    "mongoose": "^8.13.2",
+    "qs": "^6.14.0",
+    "socket.io": "^4.8.1"
+  },
+  "peerDependencies": {
+    "express": "^4.18.0 || ^5.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
